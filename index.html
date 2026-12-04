@@ -46,6 +46,8 @@
   .btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--border-soft)}
   .btn.ghost:hover{border-color:var(--accent);color:var(--accent);filter:none;box-shadow:none}
   .btnrow{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  /* Two lg buttons only just fit at 390px; give them room to breathe. */
+  @media(max-width:420px){.btn.lg{font-size:14px;padding:13px 18px}}
   @media(max-width:820px){nav a.lnk{display:none}}
 
   /* ---------- hero ---------- */
