@@ -1,0 +1,308 @@
+<!doctype html><html lang="en-AU"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>John Hanna Automotive Service Centre — Beckenham</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>/* shared base — the preview notice must render on every design.
+   Braces are doubled because HEAD goes through str.format(). */
+.ribbon{position:sticky;top:0;z-index:9999;background:#0E0E0E;color:#D6D6D6;
+  border-bottom:1px solid rgba(255,255,255,.10);
+  font:500 11.5px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  letter-spacing:.02em;padding:9px 16px;display:flex;align-items:center;
+  justify-content:center;gap:14px;flex-wrap:wrap}
+.ribbon .rb-back{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.30);
+  border-radius:999px;padding:5px 13px;white-space:nowrap;font-weight:600;
+  transition:background-color .2s ease,border-color .2s ease}
+.ribbon .rb-back:hover{border-color:#fff;background:rgba(255,255,255,.12)}
+@media(max-width:560px){
+  .ribbon{font-size:11px;padding:8px 12px;gap:9px}
+  .ribbon .rb-back{padding:4px 11px}
+}
+</style>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--cream:#FDF7F0;--card:#fff;--ink:#2B2320;--muted:#7A6C64;--accent:#D9552F;--tint:#FBE9DF;
+      --shadow:0 1px 2px rgba(43,35,32,.05),0 12px 32px -12px rgba(43,35,32,.14)}
+body{background:var(--cream);color:var(--ink);font:16px/1.62 "Plus Jakarta Sans",-apple-system,sans-serif;
+     -webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px 0}
+.brand{font-weight:800;font-size:18px;letter-spacing:-.02em}
+.brand span{display:block;font-weight:500;font-size:12px;color:var(--muted);margin-top:2px}
+.top a{background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:14px;
+       padding:13px 20px;border-radius:999px;white-space:nowrap}
+.hero{background:var(--card);border-radius:28px;padding:44px 40px;box-shadow:var(--shadow);margin-top:8px}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--tint);color:#A63C1D;
+      font-weight:700;font-size:13px;padding:9px 15px;border-radius:999px;margin-bottom:22px}
+h1{font-weight:800;font-size:clamp(34px,5.6vw,60px);line-height:1.04;letter-spacing:-.035em;max-width:16ch}
+.hero p{margin-top:20px;font-size:17.5px;color:#544843;max-width:52ch;line-height:1.6}
+.hero .btn{display:inline-block;margin-top:28px;background:var(--accent);color:#fff;text-decoration:none;
+           font-weight:700;font-size:16px;padding:18px 30px;border-radius:999px;
+           box-shadow:0 10px 24px -10px rgba(217,85,47,.65)}
+.hero .btn:hover{background:#C4471F}
+.trust{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chip{background:var(--cream);border:1px solid #EFE2D6;border-radius:999px;padding:9px 15px;
+      font-size:13.5px;font-weight:600;color:#6B5B52}
+h2{font-weight:800;font-size:clamp(26px,3.6vw,36px);letter-spacing:-.03em;margin:0 0 8px}
+.sect{padding:64px 0 8px}
+.sect .lead{color:var(--muted);font-size:16.5px;margin-bottom:28px;max-width:52ch}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--card);border-radius:22px;padding:26px 24px;box-shadow:var(--shadow)}
+.card h3{font-weight:800;font-size:18px;letter-spacing:-.02em;margin-bottom:8px}
+.card p{font-size:14.5px;color:var(--muted);line-height:1.6}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
+.step{background:var(--card);border-radius:22px;padding:26px 24px;box-shadow:var(--shadow)}
+.step .num{width:34px;height:34px;border-radius:50%;background:var(--tint);color:#A63C1D;
+           display:grid;place-items:center;font-weight:800;font-size:14px;margin-bottom:14px}
+.step h4{font-weight:800;font-size:16px;margin-bottom:6px}
+.step p{font-size:14.5px;color:var(--muted);line-height:1.6}
+.visit{background:var(--card);border-radius:28px;padding:36px 40px;box-shadow:var(--shadow);
+       margin:64px 0 30px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.visit h3{font-weight:800;font-size:19px;margin-bottom:10px}
+.visit p{color:var(--muted);font-size:15.5px;line-height:1.6}
+footer{padding:22px 0 110px;color:#9C8B81;font-size:13px}
+.stickybar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px 16px;
+           background:linear-gradient(transparent,var(--cream) 34%);display:none}
+.stickybar a{display:block;text-align:center;background:var(--accent);color:#fff;text-decoration:none;
+             font-weight:800;font-size:16.5px;padding:17px;border-radius:999px;
+             box-shadow:0 12px 26px -10px rgba(217,85,47,.7)}
+@media(max-width:820px){
+  .hero{padding:32px 24px;border-radius:24px}
+  .cards,.steps{grid-template-columns:1fr}
+  .visit{grid-template-columns:1fr;padding:28px 24px;border-radius:24px}
+  .stickybar{display:block}
+  footer{padding-bottom:120px}
+}
+
+.booksec{margin:64px 0 0;background:var(--card);border-radius:28px;padding:38px 40px;box-shadow:var(--shadow)}
+.booksec h2{margin-bottom:10px}
+.booklede{color:var(--muted);font-size:16px;max-width:54ch;margin-bottom:28px;line-height:1.62}
+.bookdays{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.day{background:var(--cream);border:1px solid #EFE2D6;border-radius:16px;padding:13px 16px;
+  cursor:pointer;font-weight:700;font-size:14px;color:var(--ink);text-align:center;min-width:84px}
+.day b{display:block;font-size:11.5px;font-weight:600;color:var(--muted)}
+.day span{display:block;margin-top:4px}
+.day:hover{border-color:var(--accent)}
+.day.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.day.on b{color:rgba(255,255,255,.82)}
+.booktimes{display:flex;flex-wrap:wrap;gap:18px;margin-bottom:26px}
+.booktimes label{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:600;cursor:pointer}
+.booktimes em{font-style:normal;font-weight:500;font-size:13.5px;color:var(--muted);margin-left:5px}
+.bookfields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.bookfields label{font-weight:700;font-size:13px;color:#544843}
+.bookfields label i{font-style:normal;font-weight:500;color:var(--muted);margin-left:4px}
+.bookfields input{display:block;width:100%;margin-top:9px;background:var(--cream);border:1px solid #EFE2D6;
+  border-radius:14px;padding:14px 16px;font:500 15.5px/1.4 "Plus Jakarta Sans",sans-serif;color:var(--ink)}
+.bookfields input:focus{outline:0;border-color:var(--accent);background:#fff}
+.bookfields input.bad{border-color:#D9552F;background:#FBE9DF}
+.bookerror{color:#A63C1D;font-weight:600;font-size:14px;margin:16px 0 0}
+.bookgo{margin-top:26px;border:0;cursor:pointer;background:var(--accent);color:#fff;
+  font:700 16px/1 "Plus Jakarta Sans",sans-serif;padding:18px 30px;border-radius:999px;
+  box-shadow:0 10px 24px -10px rgba(217,85,47,.65)}
+.bookgo:hover{background:#C4471F}
+.bookdone{background:var(--tint);border-radius:22px;padding:30px 28px}
+.bookdone .bdh{font-weight:800;font-size:21px;margin-bottom:10px}
+.bookdone p{color:#6B5B52;font-size:15.5px;line-height:1.62}
+@media(max-width:760px){.bookfields{grid-template-columns:1fr}.booksec{padding:28px 22px;border-radius:24px}}
+
+/* ---- motion: only ever active when the script added .mo ---- */
+.mo [data-reveal]{opacity:0;transform:translateY(16px);
+  transition:opacity .6s cubic-bezier(.22,.61,.36,1),transform .6s cubic-bezier(.22,.61,.36,1);
+  will-change:opacity,transform}
+.mo [data-reveal].in{opacity:1;transform:none}
+
+/* the booking confirmation and the day chips arrive, they do not blink in */
+.bookdone{animation:bk-pop .5s cubic-bezier(.22,.61,.36,1) both}
+@keyframes bk-pop{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
+.day{animation:bk-chip .44s cubic-bezier(.22,.61,.36,1) both}
+@keyframes bk-chip{from{opacity:0;transform:translateY(7px) scale(.97)}to{opacity:1;transform:none}}
+
+@media (prefers-reduced-motion: reduce){
+  .mo [data-reveal]{opacity:1 !important;transform:none !important;transition:none !important}
+  .bookdone,.day{animation:none !important}
+}
+
+.mo [data-reveal]{transform:translateY(20px) scale(.985);
+  transition:opacity .6s cubic-bezier(.34,1.3,.64,1),transform .6s cubic-bezier(.34,1.3,.64,1)}
+.card,.step{transition:transform .34s cubic-bezier(.34,1.3,.64,1),box-shadow .34s ease}
+.card:hover,.step:hover{transform:translateY(-4px);
+  box-shadow:0 2px 4px rgba(43,35,32,.06),0 20px 40px -16px rgba(43,35,32,.22)}
+.chip{transition:transform .3s cubic-bezier(.34,1.3,.64,1),background-color .3s ease}
+.chip:hover{transform:translateY(-2px);background:#FBE9DF}
+</style></head><body>
+<div class="ribbon"><span>Sample preview made for John Hanna Automotive Service Centre &mdash; not a live site, nothing published under your name.</span><a class="rb-back" href="./">&larr; All three designs</a></div>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">John Hanna Automotive Service Centre<span>Beckenham, Perth</span></div>
+    <a class="call" href="tel:0894582019">Call (08) 9458 2019</a>
+  </div>
+  <section class="hero">
+    <span class="pill" data-reveal>&#9733; Local &middot; Beckenham</span>
+    <h1 data-reveal>Your local mechanic, done right.</h1>
+    <p data-reveal>Logbook servicing, repairs and diagnostics in Beckenham &mdash; explained in
+    plain English, priced without surprises.</p>
+    <a class="btn" href="tel:0894582019">Call (08) 9458 2019</a>
+    <div class="trust" data-reveal>
+      <span class="chip">All makes &amp; models</span>
+      <span class="chip">Free, clear quotes</span>
+      <span class="chip">Warranty-safe servicing</span>
+      <span class="chip">139 Google reviews</span>
+    </div>
+  </section>
+  <section class="booksec" id="book" data-reveal>
+  <h2>Book it in</h2>
+  <p class="booklede">Pick a day that suits and leave your details. We&rsquo;ll ring you
+  back to confirm the time &mdash; nothing is locked in until we&rsquo;ve spoken to you.</p>
+  <form class="book" data-endpoint="">
+    <div class="bookdays" data-days></div>
+    <div class="booktimes">
+      <label><input type="radio" name="win" value="Morning" checked><span>Morning<em>7&ndash;11am</em></span></label>
+      <label><input type="radio" name="win" value="Midday"><span>Midday<em>11am&ndash;2pm</em></span></label>
+      <label><input type="radio" name="win" value="Afternoon"><span>Afternoon<em>2&ndash;5pm</em></span></label>
+    </div>
+    <div class="bookfields">
+      <label>Your name<input name="name" autocomplete="name" required></label>
+      <label>Phone<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+      <label>Rego <i>(optional)</i><input name="rego" autocomplete="off"></label>
+      <label>What&rsquo;s it doing? <i>(optional)</i><input name="issue"
+        placeholder="Noise, warning light, service due"></label>
+    </div>
+    <p class="bookerror" hidden></p>
+    <button class="btn bookgo" type="submit">Request this time</button>
+  </form>
+  <div class="bookdone" hidden>
+    <p class="bdh">Request sent.</p>
+    <p>That is the whole thing: <b data-name>your customer</b> asked for
+    <b data-when></b>, and in the live version it reaches you straight away so you can
+    ring back and confirm. Nothing is booked until you say yes, so it can never
+    double-book the workshop.</p>
+  </div>
+</section>
+  <section class="sect">
+    <h2 data-reveal>What we do</h2>
+    <p class="lead">Everything your car needs, under one roof.</p>
+    <div class="cards"><div class="card" data-reveal><h3>Logbook servicing</h3><p>Manufacturer-schedule servicing that keeps your new-car warranty intact.</p></div><div class="card" data-reveal><h3>Brakes &amp; suspension</h3><p>Pads, rotors, shocks and bushes — diagnosed and replaced properly.</p></div><div class="card" data-reveal><h3>Diagnostics</h3><p>Scan-tool fault finding so we fix the actual cause, not the symptom.</p></div></div>
+    <div class="cards" style="margin-top:16px"><div class="card" data-reveal><h3>Clutch &amp; transmission</h3><p>Clutch replacement and driveline work, manual and automatic.</p></div><div class="card" data-reveal><h3>Cooling systems</h3><p>Radiators, hoses and water pumps — sorted before a Perth summer.</p></div><div class="card" data-reveal><h3>Pre-purchase checks</h3><p>Know what you're buying before you hand over the money.</p></div></div>
+  </section>
+  <section class="sect">
+    <h2 data-reveal>What happens when you call</h2>
+    <p class="lead">No runaround. Three steps, start to finish.</p>
+    <div class="steps">
+      <div class="step" data-reveal><div class="num">1</div><h4>Tell us what it's doing</h4>
+        <p>Call or drop in and describe the symptom. We'll book you a time that suits.</p></div>
+      <div class="step" data-reveal><div class="num">2</div><h4>We check and quote</h4>
+        <p>We look at the car, explain what we found, and give you a price before any work starts.</p></div>
+      <div class="step" data-reveal><div class="num">3</div><h4>Fixed and explained</h4>
+        <p>You get the car back with the work explained in plain English &mdash; and what to watch for.</p></div>
+    </div>
+  </section>
+  <section class="visit" id="visit">
+    <div data-reveal><h3>Find us</h3><p>Factory 6/35 William St, Beckenham WA 6107</p></div>
+    <div data-reveal><h3>Talk to us</h3><p>(08) 9458 2019</p></div>
+  </section>
+  <footer>Sample preview made for John Hanna Automotive Service Centre &mdash; not a live site.</footer>
+</div>
+<div class="stickybar"><a class="btn" href="tel:0894582019">Call (08) 9458 2019</a></div>
+<footer>&copy; 2026 John Hanna Automotive Service Centre, Beckenham WA. Sample website preview.</footer>
+<script>
+(function(){
+  var f=document.querySelector('form.book'); if(!f) return;
+  var days=f.querySelector('[data-days]'), picked='';
+  var err=f.querySelector('.bookerror');
+  function pad(n){return n<10?'0'+n:''+n;}
+  function say(m){ if(err){err.textContent=m; err.hidden=false;} }
+  if(days){
+    var N=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
+        M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+        d=new Date(), made=0;
+    // next six weekdays, computed in the visitor's own timezone
+    while(made<6){
+      d.setDate(d.getDate()+1);
+      var w=d.getDay(); if(w===0||w===6) continue;
+      var b=document.createElement('button');
+      b.type='button'; b.className='day';
+      b.innerHTML='<b>'+N[w]+'</b><span>'+d.getDate()+' '+M[d.getMonth()]+'</span>';
+      b.setAttribute('data-val', d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()));
+      b.addEventListener('click', function(){
+        var all=days.querySelectorAll('.day');
+        for(var i=0;i<all.length;i++) all[i].classList.remove('on');
+        this.classList.add('on'); picked=this.getAttribute('data-val');
+        if(err) err.hidden=true;
+      });
+      days.appendChild(b); made++;
+    }
+  }
+  f.addEventListener('input', function(e){ if(e.target.classList) e.target.classList.remove('bad'); });
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name=f.querySelector('[name="name"]'), phone=f.querySelector('[name="phone"]');
+    if(!picked){ say('Pick a day that suits you.'); return; }
+    if(!name.value.trim()){ name.classList.add('bad'); say('We need a name to book you in.'); name.focus(); return; }
+    if(!phone.value.trim()){ phone.classList.add('bad'); say('A phone number so we can confirm the time.'); phone.focus(); return; }
+    var done=document.querySelector('.bookdone'), when=f.querySelector('.day.on');
+    var win=f.querySelector('input[name="win"]:checked');
+    // join the parts with a space — textContent on the button runs "Fri" and
+    // "4 Dec" together with nothing between them
+    var label='that day';
+    if(when){
+      var wb=when.querySelector('b'), ws=when.querySelector('span');
+      label=((wb?wb.textContent:'')+' '+(ws?ws.textContent:'')).replace(/\s+/g,' ').trim();
+    }
+    if(win) label+=' ('+win.value.toLowerCase()+')';
+    var w=done.querySelector('[data-when]'), t=done.querySelector('[data-name]');
+    if(w) w.textContent=label;
+    if(t) t.textContent=name.value.trim();
+    f.hidden=true; done.hidden=false; done.scrollIntoView({block:'center'});
+  });
+})();
+</script>
+<script>
+(function(){
+  var d=document.documentElement;
+  if(!('IntersectionObserver' in window)) return;
+  try{
+    if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  }catch(e){}
+  d.classList.add('mo');
+  var els=[].slice.call(document.querySelectorAll('[data-reveal]'));
+  // stagger siblings so a row of things arrives as a row, not a clump
+  els.forEach(function(el){
+    var p=el.parentElement;
+    if(!p) return;
+    var sibs=[].slice.call(p.children).filter(function(c){return c.hasAttribute('data-reveal');});
+    var i=sibs.indexOf(el);
+    if(i>0) el.style.transitionDelay=Math.min(i*70,420)+'ms';
+  });
+
+  var pending=els.slice();
+  function show(el){ if(!el.classList.contains('in')) el.classList.add('in'); }
+  function sweep(){
+    if(!pending.length) return;
+    var vh=window.innerHeight||0;
+    pending=pending.filter(function(el){
+      if(el.classList.contains('in')) return false;
+      if(el.getBoundingClientRect().top < vh*0.92){ show(el); return false; }
+      return true;
+    });
+  }
+
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ show(e.target); io.unobserve(e.target); }
+    });
+  },{rootMargin:'0px 0px -6% 0px',threshold:0.06});
+  els.forEach(function(el){ io.observe(el); });
+
+  // Safety net. A quick flick can carry an element past the viewport between
+  // two observer samples; it is then above the fold and never reported as
+  // intersecting again, so it would stay at opacity 0 forever. This sweep
+  // guarantees anything at or above the fold gets shown. show() is idempotent,
+  // so running both is harmless.
+  window.addEventListener('scroll', sweep, {passive:true});
+  window.addEventListener('resize', sweep, {passive:true});
+  sweep();
+})();
+</script>
+</body></html>

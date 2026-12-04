@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /p/
 
 Sitemap: https://kendrickbuilds.com.au/sitemap.xml
