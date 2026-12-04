@@ -247,6 +247,7 @@
   .fnote{margin-top:14px;font-size:13px;color:var(--muted);text-align:center}
   .fnote.ok{color:var(--accent)}
   .fnote.bad{color:#FF9C9C}
+  .fnote a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 
   /* ---------- footer ---------- */
   footer{border-top:1px solid var(--border);padding:72px 0 0}
@@ -612,26 +613,78 @@
   }, { threshold: 0.35 }).observe(box);
 })();
 
-// Contact form. Posts to Web3Forms, which forwards it to my inbox, so the site
-// stays a static page with no backend to run or patch.
+// Contact form.
 //
-// The access key is a public identifier, not a secret: it is designed to sit in
-// the page source. Until one is set the form says so out loud rather than
-// pretending to send, because a form that silently swallows enquiries is worse
-// than having no form at all.
+// Two transports, both of which keep this a static page with no backend to run
+// or patch:
+//
+//   Web3Forms  - set ACCESS_KEY below and this is used instead. The key is a
+//                public identifier by design, and the destination inbox is
+//                never named in this file.
+//   FormSubmit - used while ACCESS_KEY is empty. Needs no signup at all, but
+//                the destination address is readable in this file, which is
+//                the trade for needing nothing set up. FormSubmit shows a
+//                random alias after the first submission; drop that in place
+//                of the address and it stops being readable.
+//
+// A form that silently swallows enquiries is worse than having no form at all,
+// so a failed send says so and names an address to use instead.
 (function(){
-  var ACCESS_KEY = 'PASTE-WEB3FORMS-ACCESS-KEY';
-  var FALLBACK = 'hello@kendrickbuilds.com.au';
+  var ACCESS_KEY = '';
+  var FORM_ENDPOINT = 'https://formsubmit.co/ajax/kendrickbong1996@gmail.com';
+  var WEB3FORMS = 'https://api.web3forms.com/submit';
+  // Named in the failure message. hello@ does not exist yet, so this is the
+  // inbox that actually works; point it back at hello@ once forwarding on the
+  // domain is set up.
+  var FALLBACK = 'kendrickbong1996@gmail.com';
+  var useWeb3 = !!(ACCESS_KEY && ACCESS_KEY.indexOf('PASTE-') !== 0);
 
   var form = document.querySelector('[data-form]');
   if (!form) return;
   var note = form.querySelector('[data-form-note]');
   var button = form.querySelector('button[type="submit"]');
-  var configured = ACCESS_KEY && ACCESS_KEY.indexOf('PASTE-') !== 0;
 
   function say(msg, kind){
     note.textContent = msg;
     note.className = 'fnote' + (kind ? ' ' + kind : '');
+  }
+
+  // The failure message carries a tappable mailto: someone who has just been
+  // told the form did not work should not have to retype an address.
+  function sayFail(){
+    note.className = 'fnote bad';
+    note.innerHTML = 'That didn\u2019t go through. Email <a href="mailto:' + FALLBACK +
+      '?subject=Website%20enquiry">' + FALLBACK + '</a> and I\u2019ll pick it up.';
+  }
+
+  function send(v){
+    if (useWeb3) {
+      var fd = new FormData(form);
+      fd.append('access_key', ACCESS_KEY);
+      fd.append('subject', v.subject);
+      fd.append('from_name', 'kendrickbuilds.com.au');
+      fd.append('replyto', v.email);
+      return fetch(WEB3FORMS, { method: 'POST', headers: { Accept: 'application/json' }, body: fd })
+        .then(function(r){ return r.json(); })
+        .then(function(res){ return !!(res && res.success); });
+    }
+    return fetch(FORM_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        name: v.name,
+        business: v.business,
+        email: v.email,
+        phone: v.phone,
+        message: v.message,
+        _subject: v.subject,
+        _template: 'table',
+        _captcha: 'false',
+        _replyto: v.email
+      })
+    })
+      .then(function(r){ return r.json(); })
+      .then(function(res){ return String(res && res.success) === 'true'; });
   }
 
   form.addEventListener('submit', function(e){
@@ -642,36 +695,32 @@
       form.reportValidity();
       return;
     }
-    if (!configured) {
-      say('The form is not connected yet \u2014 email ' + FALLBACK + ' and I\u2019ll pick it up.', 'bad');
-      return;
-    }
 
     var data = new FormData(form);
-    var biz = (data.get('business') || '').toString().trim();
-    data.append('access_key', ACCESS_KEY);
-    data.append('subject', 'Website enquiry' + (biz ? ' \u2014 ' + biz : ''));
-    data.append('from_name', 'kendrickbuilds.com.au');
+    // A real person cannot fill in a field they cannot see. Drop it silently
+    // so a bot gets no signal that it was caught.
+    if ((data.get('botcheck') || '') !== '') return;
+
+    var v = {};
+    ['name', 'business', 'email', 'phone', 'message'].forEach(function(k){
+      v[k] = (data.get(k) || '').toString().trim();
+    });
+    v.subject = 'Website enquiry' + (v.business ? ' \u2014 ' + v.business : '');
 
     button.disabled = true;
     say('Sending\u2026');
 
-    fetch('https://api.web3forms.com/submit', {
-      method: 'POST',
-      headers: { Accept: 'application/json' },
-      body: data
-    })
-      .then(function(r){ return r.json(); })
-      .then(function(res){
-        if (res && res.success) {
+    send(v)
+      .then(function(ok){
+        if (ok) {
           form.reset();
           say('Got it \u2014 I\u2019ll come back to you, usually within a day.', 'ok');
         } else {
-          say('That didn\u2019t go through. Email ' + FALLBACK + ' and I\u2019ll pick it up.', 'bad');
+          sayFail();
         }
       })
       .catch(function(){
-        say('That didn\u2019t go through. Email ' + FALLBACK + ' and I\u2019ll pick it up.', 'bad');
+        sayFail();
       })
       .then(function(){ button.disabled = false; });
   });
