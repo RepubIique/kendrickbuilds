@@ -250,7 +250,11 @@
   .fnote a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 
   /* ---------- footer ---------- */
-  footer{border-top:1px solid var(--border);padding:72px 0 0}
+  footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:72px 0 0}
+  /* The footer sits over the 3D too, so it needs the same scrim the sections
+     get, or the aurora washes the text out. */
+  footer::before{content:"";position:absolute;inset:0;z-index:-1;
+    background:linear-gradient(180deg,rgba(13,15,20,.70) 0%,rgba(13,15,20,.86) 45%,rgba(13,15,20,.94) 100%)}
   .fgrid{display:grid;grid-template-columns:1fr;gap:44px}
   @media(min-width:760px){.fgrid{grid-template-columns:1.6fr 1fr 1fr}}
   footer .mark{margin-bottom:16px;display:block}
@@ -490,7 +494,7 @@
       <div>
         <span class="mark"><img src="logo.svg" alt="" width="30" height="30">Kendrick Builds</span>
         <p class="about">Websites and custom software for small businesses across Perth.</p>
-        <a class="mail" href="mailto:hello@kendrickbuilds.com.au">hello@kendrickbuilds.com.au</a>
+        <a class="mail" href="mailto:kendrickbong1996@gmail.com">kendrickbong1996@gmail.com</a>
       </div>
       <div class="fcol">
         <h4>Services</h4>
