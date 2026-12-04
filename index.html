@@ -28,6 +28,13 @@
   a{color:inherit;text-decoration:none}
   .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
 
+  /* ---------- 3D stage ---------- */
+  /* One canvas for the whole page, fixed behind the content, so the world
+     stays put and the camera travels between sections as you scroll. */
+  .stage{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;pointer-events:none}
+  main{position:relative;z-index:1}
+  html.no-webgl .stage{display:none}
+
   /* ---------- header ---------- */
   header{position:fixed;top:0;left:0;right:0;z-index:50;border-bottom:1px solid var(--border);
     background:rgba(13,15,20,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
@@ -58,13 +65,9 @@
     background-size:56px 56px}
   /* WebGL replaces the flat grid; the class is only added once the scene is live. */
   html.webgl .hero .grid{opacity:0}
-  .hero .viz{position:absolute;inset:0;z-index:0}
-  .hero .viz canvas{display:block;width:100%;height:100%}
   .hero .scrim{position:absolute;inset:0;z-index:1;pointer-events:none;
     background:linear-gradient(100deg,rgba(13,15,20,.9) 0%,rgba(13,15,20,.62) 40%,rgba(13,15,20,.05) 74%)}
   @media(max-width:820px){.hero .scrim{background:linear-gradient(180deg,rgba(13,15,20,.72) 0%,rgba(13,15,20,.62) 55%,rgba(13,15,20,.9) 100%)}}
-  .hero .fade{position:absolute;inset:0;z-index:1;pointer-events:none;
-    background:linear-gradient(to bottom,transparent 62%,var(--bg) 100%)}
   .hero .rule-l{position:absolute;left:0;top:0;bottom:0;width:1px;z-index:2;
     background:linear-gradient(to bottom,transparent,rgba(0,229,204,.4),transparent)}
   .hero .inner{position:relative;z-index:3;width:100%;max-width:var(--wrap);margin:0 auto;padding:104px var(--pad)}
@@ -116,9 +119,16 @@
   }
 
   /* ---------- sections ---------- */
-  section{padding:112px 0}
+  section{padding:112px 0;position:relative}
+  /* Every section sits over the 3D, so each carries its own scrim: enough to
+     hold the text legible, sheer enough that the world still reads through. */
+  section.edge::before,section.card::before{content:"";position:absolute;inset:0;z-index:-1;
+    background:linear-gradient(180deg,rgba(13,15,20,.38) 0%,rgba(13,15,20,.70) 18%,
+      rgba(13,15,20,.70) 82%,rgba(13,15,20,.38) 100%)}
+  section.card::before{background:linear-gradient(180deg,rgba(16,19,25,.50) 0%,rgba(16,19,25,.78) 18%,
+      rgba(16,19,25,.78) 82%,rgba(16,19,25,.50) 100%)}
   section.edge{border-top:1px solid var(--border)}
-  section.card{background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+  section.card{border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
   .lbl{display:block;font-family:var(--font-h);font-size:12px;font-weight:500;letter-spacing:.18em;
     text-transform:uppercase;color:var(--muted);margin-bottom:18px}
   .lbl::before{content:"";display:block;width:40px;height:2px;background:var(--accent);margin-bottom:18px}
@@ -265,13 +275,13 @@
   </div>
 </header>
 
+<canvas class="stage" data-stage-canvas aria-hidden="true"></canvas>
+
 <main id="top">
 
-  <section class="hero">
+  <section class="hero" data-scene="hero">
     <div class="grid"></div>
-    <div class="viz"><canvas data-hero-canvas aria-hidden="true"></canvas></div>
     <div class="scrim"></div>
-    <div class="fade"></div>
     <div class="rule-l"></div>
     <div class="code"><span class="k">const</span> site = <span class="k">await</span> <span class="f">build</span>({
   business: <span class="s">"your workshop"</span>,
@@ -297,7 +307,7 @@
     </div>
   </section>
 
-  <section class="edge" id="services">
+  <section class="edge" id="services" data-scene="services">
     <div class="wrap">
       <span class="lbl">What I do</span>
       <h2>Three things. One person. No agency in the middle.</h2>
@@ -345,7 +355,7 @@
     </div>
   </section>
 
-  <section class="edge" id="software">
+  <section class="edge" id="software" data-scene="software">
     <div class="wrap">
       <div class="sw">
         <div class="rv">
@@ -369,7 +379,7 @@
     </div>
   </section>
 
-  <section class="edge" id="build">
+  <section class="edge" id="build" data-scene="build">
     <div class="wrap">
       <span class="lbl">What I build</span>
       <h2 class="tight">Websites, custom solutions, and the small jobs in between.</h2>
@@ -391,7 +401,7 @@
     </div>
   </section>
 
-  <section class="card" id="about">
+  <section class="card" id="about" data-scene="about">
     <div class="wrap">
       <span class="lbl">How I work</span>
       <div class="stats">
@@ -403,7 +413,7 @@
     </div>
   </section>
 
-  <section class="edge" id="contact">
+  <section class="edge" id="contact" data-scene="contact">
     <div class="wrap">
       <div class="cta">
         <div class="rv">
@@ -656,6 +666,6 @@
 })();
 </script>
 
-<script type="module" src="js/hero.js"></script>
+<script type="module" src="js/stage.js"></script>
 </body>
 </html>
