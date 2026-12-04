@@ -9,7 +9,7 @@
 <meta property="og:title" content="Kendrick Builds">
 <meta property="og:description" content="Websites and custom software for Perth small businesses.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230D0F14'/%3E%3Cpath d='M12 8 L6 16 L12 24' fill='none' stroke='%2300E5CC' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M20 8 L26 16 L20 24' fill='none' stroke='%2300E5CC' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230D0F14'/%3E%3Cg fill='none' stroke='%2300E5CC' stroke-width='2.7' stroke-linecap='round'%3E%3Cpath d='M11.6 9.4V22.6'/%3E%3Cpath d='M20.6 9.4L11.6 17.4'/%3E%3Cpath d='M14.3 15L20.6 22.6'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -32,9 +32,9 @@
   header{position:fixed;top:0;left:0;right:0;z-index:50;border-bottom:1px solid var(--border);
     background:rgba(13,15,20,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
   .hdr{display:flex;align-items:center;justify-content:space-between;height:64px}
-  .mark{font-family:var(--font-h);font-weight:700;font-size:16px;letter-spacing:-.01em;white-space:nowrap}
-  .mark .a{color:var(--muted);font-weight:500}
-  .mark .b{color:var(--accent)}
+  .mark{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-h);font-weight:700;
+    font-size:16px;letter-spacing:-.01em;white-space:nowrap}
+  .mark img{display:block;width:30px;height:30px;flex:0 0 auto}
   nav{display:flex;align-items:center;gap:28px}
   nav a.lnk{font-size:14px;font-weight:500;color:var(--muted);transition:color .15s}
   nav a.lnk:hover{color:var(--fg)}
@@ -77,9 +77,15 @@
     box-shadow:0 0 10px rgba(0,229,204,.9)}
   h1{font-family:var(--font-h);font-weight:700;font-size:clamp(2.5rem,6.6vw,4.35rem);line-height:1.04;
     letter-spacing:-.025em;margin-bottom:26px}
-  .h1b{display:block;color:var(--muted)}
+  .h1b{display:block;color:var(--accent)}
+  /* The gradient has to sit on each word, not on the block. background-clip:
+     text on a parent stops painting entirely once its children carry their own
+     transforms — and the intro animation transforms every word. Computed
+     styles still look right, so this only shows up in a screenshot. A vertical
+     ramp reads as one continuous gradient because every word shares a box
+     height. */
   @supports(-webkit-background-clip:text) or (background-clip:text){
-    .h1b{background:linear-gradient(92deg,var(--accent) 0%,#6FE6D8 46%,#CFFBF4 100%);
+    .h1b .w{background:linear-gradient(180deg,#9BF5E9 0%,#00E5CC 52%,#00B8A3 100%);
       -webkit-background-clip:text;background-clip:text;color:transparent}
   }
   .sub{font-size:clamp(1.02rem,2.1vw,1.18rem);color:var(--muted);max-width:36rem;margin-bottom:36px}
@@ -91,6 +97,23 @@
     font-size:12.5px;line-height:1.8;color:#39404d;white-space:pre;pointer-events:none;user-select:none;display:none}
   .code .k{color:#2f6f68}.code .f{color:#4a5a6b}.code .s{color:#5d7a5f}.code .c{color:#333a45}
   @media(min-width:1180px){.code{display:block}}
+
+  /* The hero arrives rather than appearing. Words lift in one after another,
+     then the supporting lines follow. Pure CSS, so it runs even if the
+     scripts never do, and reduced motion turns the whole thing off. */
+  .w{display:inline-block;animation:wordIn .65s cubic-bezier(.2,.75,.2,1) both;
+    animation-delay:calc(80ms + var(--i) * 42ms)}
+  @keyframes wordIn{from{opacity:0;transform:translateY(.5em)}to{opacity:1;transform:none}}
+  .hero .eyebrow,.hero .sub,.hero .btnrow,.hero .trust{
+    animation:wordIn .7s cubic-bezier(.2,.75,.2,1) both}
+  .hero .eyebrow{animation-delay:20ms}
+  .hero .sub{animation-delay:620ms}
+  .hero .btnrow{animation-delay:720ms}
+  .hero .trust{animation-delay:820ms}
+  @media(prefers-reduced-motion:reduce){
+    .w,.hero .eyebrow,.hero .sub,.hero .btnrow,.hero .trust{
+      animation:none;opacity:1;transform:none}
+  }
 
   /* ---------- sections ---------- */
   section{padding:112px 0}
@@ -170,7 +193,7 @@
   .stat .c{font-size:14px;color:var(--muted);max-width:15rem}
 
   /* ---------- contact ---------- */
-  .cta{display:grid;grid-template-columns:1fr;gap:56px;align-items:center}
+  .cta{display:grid;grid-template-columns:1fr;gap:56px;align-items:start}
   @media(min-width:900px){.cta{grid-template-columns:1fr 1fr;gap:72px}}
   .cta h2{margin-bottom:20px}
   .cta .sub{margin-bottom:34px}
@@ -180,6 +203,28 @@
   .step .sn{font-family:var(--mono);font-size:12px;color:var(--accent);padding-top:5px;min-width:24px}
   .step h4{font-family:var(--font-h);font-weight:500;font-size:1.02rem;letter-spacing:-.01em;margin-bottom:7px}
   .step p{color:var(--muted);font-size:14px}
+
+  /* ---------- contact form ---------- */
+  .form{border:1px solid var(--border-soft);border-radius:8px;padding:28px;background:var(--card)}
+  .frow{display:grid;grid-template-columns:1fr;gap:0 16px}
+  @media(min-width:560px){.frow{grid-template-columns:1fr 1fr}}
+  .fl{display:block;margin-bottom:16px}
+  .fl>span{display:block;font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:8px}
+  .fl input,.fl textarea{width:100%;background:#0F1218;border:1px solid var(--border-soft);border-radius:5px;
+    color:var(--fg);font-family:var(--font-b);font-size:15px;padding:12px 14px;
+    transition:border-color .15s,box-shadow .15s}
+  .fl input::placeholder,.fl textarea::placeholder{color:#5a616e}
+  .fl input:focus,.fl textarea:focus{outline:0;border-color:var(--accent);
+    box-shadow:0 0 0 3px rgba(0,229,204,.13)}
+  .fl textarea{resize:vertical;min-height:116px;line-height:1.55}
+  /* Honeypot: hidden from people, irresistible to bots that fill every field. */
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
+  .form .btn.lg{width:100%;justify-content:center;margin-top:6px}
+  .form .btn.lg[disabled]{opacity:.6;cursor:default;transform:none;filter:none;box-shadow:none}
+  .fnote{margin-top:14px;font-size:13px;color:var(--muted);text-align:center}
+  .fnote.ok{color:var(--accent)}
+  .fnote.bad{color:#FF9C9C}
 
   /* ---------- footer ---------- */
   footer{border-top:1px solid var(--border);padding:72px 0 0}
@@ -210,7 +255,7 @@
 
 <header>
   <div class="wrap hdr">
-    <a href="#top" class="mark"><span class="a">&lt;</span> Kendrick Builds <span class="b">/&gt;</span></a>
+    <a href="#top" class="mark"><img src="logo.svg" alt="" width="30" height="30">Kendrick Builds</a>
     <nav>
       <a class="lnk" href="#services">Services</a>
       <a class="lnk" href="#software">Software</a>
@@ -237,7 +282,7 @@
     <div class="inner">
       <div class="col">
         <p class="eyebrow"><span class="live"></span>Perth &middot; Bull Creek</p>
-        <h1>Websites that bring in work.<span class="h1b">Software that saves you hours.</span></h1>
+        <h1><span class="w" style="--i:0">Websites</span> <span class="w" style="--i:1">that</span> <span class="w" style="--i:2">bring</span> <span class="w" style="--i:3">in</span> <span class="w" style="--i:4">work.</span><span class="h1b"><span class="w" style="--i:5">Software</span> <span class="w" style="--i:6">that</span> <span class="w" style="--i:7">saves</span> <span class="w" style="--i:8">you</span> <span class="w" style="--i:9">hours.</span></span></h1>
         <p class="sub">I write software for a living. For small Perth businesses I build the website, the booking flow, and the small tools that stop you doing the same job twice. <b>Fixed price, no lock-in, one person to deal with.</b></p>
         <div class="btnrow">
           <a class="btn lg" href="#contact">Start a project <span aria-hidden="true">&rarr;</span></a>
@@ -365,22 +410,51 @@
           <span class="lbl">Get in touch</span>
           <h2>Ready to sort the website out?</h2>
           <p class="sub">Tell me what you need and what it's costing you now. I'll tell you what's possible and what it'd cost &mdash; no obligation either way.</p>
-          <a class="btn lg" href="mailto:hello@kendrickbuilds.com.au">Get in touch <span aria-hidden="true">&rarr;</span></a>
+          <div class="steps">
+            <div class="step">
+              <span class="sn">01</span>
+              <div><h4>You tell me what's costing you time</h4><p>Two minutes in the form. No sales pitch, no discovery call.</p></div>
+            </div>
+            <div class="step">
+              <span class="sn">02</span>
+              <div><h4>I come back with a fixed price</h4><p>What I'll build, what it costs, and when it lands. You decide from there.</p></div>
+            </div>
+            <div class="step">
+              <span class="sn">03</span>
+              <div><h4>It goes live, and it's yours</h4><p>Usually about two weeks. I stick around for changes if you want me to.</p></div>
+            </div>
+          </div>
         </div>
-        <div class="steps rv">
-          <div class="step">
-            <span class="sn">01</span>
-            <div><h4>You tell me what's costing you time</h4><p>An email or a short call. No forms, no sales pitch.</p></div>
+
+        <form class="form rv" data-form novalidate aria-label="Send an enquiry">
+          <div class="frow">
+            <label class="fl">
+              <span>Your name</span>
+              <input type="text" name="name" required autocomplete="name" placeholder="Dave">
+            </label>
+            <label class="fl">
+              <span>Business</span>
+              <input type="text" name="business" autocomplete="organization" placeholder="Optional">
+            </label>
           </div>
-          <div class="step">
-            <span class="sn">02</span>
-            <div><h4>I come back with a fixed price</h4><p>What I'll build, what it costs, and when it lands. You decide from there.</p></div>
+          <div class="frow">
+            <label class="fl">
+              <span>Email</span>
+              <input type="email" name="email" required autocomplete="email" placeholder="you@example.com.au">
+            </label>
+            <label class="fl">
+              <span>Phone</span>
+              <input type="tel" name="phone" autocomplete="tel" placeholder="Optional">
+            </label>
           </div>
-          <div class="step">
-            <span class="sn">03</span>
-            <div><h4>It goes live, and it's yours</h4><p>Usually about two weeks. I stick around for changes if you want me to.</p></div>
-          </div>
-        </div>
+          <label class="fl">
+            <span>What do you need?</span>
+            <textarea name="message" rows="4" required placeholder="A new site, or that booking thing we talked about..."></textarea>
+          </label>
+          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn lg" type="submit">Send it through <span aria-hidden="true">&rarr;</span></button>
+          <p class="fnote" data-form-note aria-live="polite">Usually a reply within a day. No mailing list, no follow-up sequence.</p>
+        </form>
       </div>
     </div>
   </section>
@@ -391,7 +465,7 @@
   <div class="wrap">
     <div class="fgrid">
       <div>
-        <span class="mark"><span class="a">&lt;</span> Kendrick Builds <span class="b">/&gt;</span></span>
+        <span class="mark"><img src="logo.svg" alt="" width="30" height="30">Kendrick Builds</span>
         <p class="about">Websites and custom software for small businesses across Perth.</p>
         <a class="mail" href="mailto:hello@kendrickbuilds.com.au">hello@kendrickbuilds.com.au</a>
       </div>
@@ -514,6 +588,71 @@
   new IntersectionObserver(function(entries, obs){
     if (entries[0].isIntersecting) { play(); obs.disconnect(); }
   }, { threshold: 0.35 }).observe(box);
+})();
+
+// Contact form. Posts to Web3Forms, which forwards it to my inbox, so the site
+// stays a static page with no backend to run or patch.
+//
+// The access key is a public identifier, not a secret: it is designed to sit in
+// the page source. Until one is set the form says so out loud rather than
+// pretending to send, because a form that silently swallows enquiries is worse
+// than having no form at all.
+(function(){
+  var ACCESS_KEY = 'PASTE-WEB3FORMS-ACCESS-KEY';
+  var FALLBACK = 'hello@kendrickbuilds.com.au';
+
+  var form = document.querySelector('[data-form]');
+  if (!form) return;
+  var note = form.querySelector('[data-form-note]');
+  var button = form.querySelector('button[type="submit"]');
+  var configured = ACCESS_KEY && ACCESS_KEY.indexOf('PASTE-') !== 0;
+
+  function say(msg, kind){
+    note.textContent = msg;
+    note.className = 'fnote' + (kind ? ' ' + kind : '');
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+
+    if (!form.checkValidity()) {
+      say('Have a look at the highlighted fields.', 'bad');
+      form.reportValidity();
+      return;
+    }
+    if (!configured) {
+      say('The form is not connected yet \u2014 email ' + FALLBACK + ' and I\u2019ll pick it up.', 'bad');
+      return;
+    }
+
+    var data = new FormData(form);
+    var biz = (data.get('business') || '').toString().trim();
+    data.append('access_key', ACCESS_KEY);
+    data.append('subject', 'Website enquiry' + (biz ? ' \u2014 ' + biz : ''));
+    data.append('from_name', 'kendrickbuilds.com.au');
+
+    button.disabled = true;
+    say('Sending\u2026');
+
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { Accept: 'application/json' },
+      body: data
+    })
+      .then(function(r){ return r.json(); })
+      .then(function(res){
+        if (res && res.success) {
+          form.reset();
+          say('Got it \u2014 I\u2019ll come back to you, usually within a day.', 'ok');
+        } else {
+          say('That didn\u2019t go through. Email ' + FALLBACK + ' and I\u2019ll pick it up.', 'bad');
+        }
+      })
+      .catch(function(){
+        say('That didn\u2019t go through. Email ' + FALLBACK + ' and I\u2019ll pick it up.', 'bad');
+      })
+      .then(function(){ button.disabled = false; });
+  });
 })();
 </script>
 
