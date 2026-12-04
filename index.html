@@ -149,17 +149,13 @@
     vertical-align:-2px;animation:blink 1.1s steps(1) infinite}
   @keyframes blink{0%,50%{opacity:1}51%,100%{opacity:0}}
 
-  /* ---------- work ---------- */
-  .work{display:grid;grid-template-columns:1fr;gap:26px}
-  @media(min-width:900px){.work{grid-template-columns:repeat(3,1fr)}}
-  .wcard{display:block;border:1px solid var(--border-soft);border-radius:6px;overflow:hidden;
-    background:var(--card);transition:border-color .18s,transform .18s}
-  .wcard:hover{border-color:var(--accent);transform:translateY(-2px)}
-  .wcard img{display:block;width:100%;height:auto;border-bottom:1px solid var(--border-soft)}
-  .wcard .wt{padding:18px}
-  .wcard h3{font-family:var(--font-h);font-weight:700;font-size:1.05rem;letter-spacing:-.01em;margin-bottom:9px}
-  .wcard p{color:var(--muted);font-size:14px;line-height:1.55;margin-bottom:14px}
-  .wcard .go{color:var(--accent);font-size:13px;font-weight:500}
+  /* ---------- what I build ---------- */
+  .caps{list-style:none;display:grid;grid-template-columns:1fr;gap:0 48px;margin-top:4px}
+  @media(min-width:820px){.caps{grid-template-columns:1fr 1fr}}
+  .caps li{position:relative;padding:15px 0 15px 28px;border-bottom:1px solid var(--border);
+    color:#c8ccd6;font-size:15px}
+  .caps li::before{content:"";position:absolute;left:2px;top:50%;transform:translateY(-50%);
+    width:10px;height:1px;background:var(--accent)}
 
   /* ---------- stats ---------- */
   .stats{display:grid;grid-template-columns:1fr 1fr;gap:0}
@@ -218,7 +214,6 @@
     <nav>
       <a class="lnk" href="#services">Services</a>
       <a class="lnk" href="#software">Software</a>
-      <a class="lnk" href="#work">Work</a>
       <a class="lnk" href="#contact">Contact</a>
       <a class="btn" href="#contact">Get in touch</a>
     </nav>
@@ -246,7 +241,7 @@
         <p class="sub">I write software for a living. For small Perth businesses I build the website, the booking flow, and the small tools that stop you doing the same job twice. <b>Fixed price, no lock-in, one person to deal with.</b></p>
         <div class="btnrow">
           <a class="btn lg" href="#contact">Start a project <span aria-hidden="true">&rarr;</span></a>
-          <a class="btn lg ghost" href="#work">See the work</a>
+          <a class="btn lg ghost" href="#build">What I build</a>
         </div>
         <div class="trust">
           <span><i></i>Quoted up front</span>
@@ -329,37 +324,25 @@
     </div>
   </section>
 
-  <section class="edge" id="work">
+  <section class="edge" id="build">
     <div class="wrap">
-      <span class="lbl">Work</span>
-      <h2 class="tight">Three styles. Every business gets a different one.</h2>
-      <p class="note">Not client work &mdash; these are samples I built to show the range. Your site gets built around your business, not picked off a shelf.</p>
-      <div class="work">
-        <a class="wcard rv" href="work/a.html">
-          <img src="work/thumb-a.jpg" alt="Editorial index design sample" loading="lazy" width="1200" height="820">
-          <div class="wt">
-            <h3>Editorial index</h3>
-            <p>Magazine masthead, oversized serif headline, services as a numbered index. Calm and confident.</p>
-            <span class="go">Open the sample &rarr;</span>
-          </div>
-        </a>
-        <a class="wcard rv" href="work/b.html">
-          <img src="work/thumb-b.jpg" alt="Spec sheet design sample" loading="lazy" width="1200" height="820">
-          <div class="wt">
-            <h3>Spec sheet</h3>
-            <p>Dark and technical: a real service schedule with times, mono labels, thin rules. Engineered.</p>
-            <span class="go">Open the sample &rarr;</span>
-          </div>
-        </a>
-        <a class="wcard rv" href="work/c.html">
-          <img src="work/thumb-c.jpg" alt="Warm soft modern design sample" loading="lazy" width="1200" height="820">
-          <div class="wt">
-            <h3>Warm soft modern</h3>
-            <p>Cream, big rounded cards, soft shadows, a sticky call bar. Friendly and current.</p>
-            <span class="go">Open the sample &rarr;</span>
-          </div>
-        </a>
-      </div>
+      <span class="lbl">What I build</span>
+      <h2 class="tight">Websites, custom solutions, and the small jobs in between.</h2>
+      <p class="note">Most of it starts with someone doing the same thing by hand twice a week. Here's the short version of what that turns into.</p>
+      <ul class="caps rv">
+        <li>A website that reads clearly on a phone and turns up when someone searches</li>
+        <li>A rebuild of a site that's gone stale, or one you can't update yourself</li>
+        <li>Booking requests that land in your inbox, not a portal you forget to check</li>
+        <li>Text or email reminders when a customer's service or rego is due</li>
+        <li>Quotes that build themselves from your own price list</li>
+        <li>A simple job board, so you can see what's in the workshop</li>
+        <li>Parts and stock that keep their own count</li>
+        <li>Reports that take one click instead of an afternoon</li>
+        <li>Forms that stop you re-typing the same customer details</li>
+        <li>The systems you already pay for, joined up so nothing is entered twice</li>
+        <li>A dashboard for the handful of numbers you actually look at</li>
+        <li>Hosting, backups and updates, so you never think about them again</li>
+      </ul>
     </div>
   </section>
 
@@ -420,7 +403,7 @@
       </div>
       <div class="fcol">
         <h4>Company</h4>
-        <a href="#work">Work</a>
+        <a href="#build">What I build</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </div>
