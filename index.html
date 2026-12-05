@@ -108,9 +108,15 @@
   .trust{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px;font-size:13.5px;color:var(--muted)}
   .trust span{display:inline-flex;align-items:center;gap:8px}
   .trust i{width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.8;font-style:normal}
+  /* This block sits over the 3D, where the hero scrim has faded to almost
+     nothing — measured at ~1.6:1 against the rendered canvas, i.e. unreadable.
+     So it gets its own backdrop (the same treatment the eyebrow gets) and
+     lighter tokens, which makes the contrast independent of whatever the
+     animated scene is doing behind it. */
   .code{position:absolute;right:24px;top:50%;transform:translateY(-50%);font-family:var(--mono);
-    font-size:12.5px;line-height:1.8;color:#39404d;white-space:pre;pointer-events:none;user-select:none;display:none}
-  .code .k{color:#2f6f68}.code .f{color:#4a5a6b}.code .s{color:#5d7a5f}.code .c{color:#333a45}
+    font-size:12.5px;line-height:1.8;color:#c9d4e2;white-space:pre;pointer-events:none;user-select:none;display:none;
+    background:rgba(11,13,18,.84);border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:16px 20px}
+  .code .k{color:#6fe3d5}.code .f{color:#9db3cc}.code .s{color:#a8d5a2}.code .c{color:#7f8a99}
   @media(min-width:1180px){.code{display:block}}
 
   /* The hero arrives rather than appearing. Words lift in one after another,
