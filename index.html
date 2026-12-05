@@ -115,8 +115,21 @@
      animated scene is doing behind it. */
   .code{position:absolute;right:24px;top:50%;transform:translateY(-50%);font-family:var(--mono);
     font-size:12.5px;line-height:1.8;color:#c9d4e2;white-space:pre;pointer-events:none;user-select:none;display:none;
-    background:rgba(11,13,18,.84);border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:16px 20px}
+    background:rgba(11,13,18,.84);border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:16px 20px;
+    --t0:480ms;--step:90ms;animation:codePanel .7s cubic-bezier(.2,.75,.2,1) both;animation-delay:var(--t0)}
   .code .k{color:#6fe3d5}.code .f{color:#9db3cc}.code .s{color:#a8d5a2}.code .c{color:#7f8a99}
+  /* The block writes itself in, line by line, then the caret blinks a few times
+     and rests. Same easing as the headline, pure CSS so it still runs with the
+     scripts off, and reduced motion shows the finished code immediately. */
+  .code .ln{display:block;animation:codeLine .5s cubic-bezier(.2,.75,.2,1) both;
+    animation-delay:calc(var(--t0) + 180ms + var(--i) * var(--step))}
+  /* .code is centred with translateY(-50%), so wordIn would be wrong here: it
+     ends at transform:none and would drop the panel out of vertical centre. */
+  @keyframes codePanel{from{opacity:0;transform:translateY(calc(-50% + 14px))}to{opacity:1;transform:translateY(-50%)}}
+  @keyframes codeLine{from{opacity:0;transform:translateX(9px)}to{opacity:1;transform:none}}
+  .code .caret{display:inline-block;width:7px;height:13px;background:var(--accent);vertical-align:-2px;
+    margin-left:4px;animation:blink 1.1s steps(1) 4;
+    animation-delay:calc(var(--t0) + 180ms + var(--i) * var(--step) + 560ms)}
   @media(min-width:1180px){.code{display:block}}
 
   /* The hero arrives rather than appearing. Words lift in one after another,
@@ -132,8 +145,12 @@
   .hero .btnrow{animation-delay:720ms}
   .hero .trust{animation-delay:820ms}
   @media(prefers-reduced-motion:reduce){
-    .w,.hero .eyebrow,.hero .sub,.hero .btnrow,.hero .trust{
+    .w,.hero .eyebrow,.hero .sub,.hero .btnrow,.hero .trust,
+    .code .ln,.code .caret{
       animation:none;opacity:1;transform:none}
+    /* .code keeps its centring transform — transform:none here would drop the
+       panel out of vertical centre. */
+    .code{animation:none;opacity:1}
   }
 
   /* ---------- sections ---------- */
@@ -306,12 +323,7 @@
     <div class="grid"></div>
     <div class="scrim"></div>
     <div class="rule-l"></div>
-    <div class="code"><span class="k">const</span> site = <span class="k">await</span> <span class="f">build</span>({
-  business: <span class="s">"your workshop"</span>,
-  pages:    [<span class="s">"services"</span>, <span class="s">"about"</span>, <span class="s">"book"</span>],
-  booking:  <span class="k">true</span>,
-});
-<span class="c">// live in about two weeks</span></div>
+    <div class="code"><span class="ln" style="--i:0"><span class="k">const</span> site = <span class="k">await</span> <span class="f">build</span>({</span><span class="ln" style="--i:1">  business: <span class="s">"your workshop"</span>,</span><span class="ln" style="--i:2">  pages:    [<span class="s">"services"</span>, <span class="s">"about"</span>, <span class="s">"book"</span>],</span><span class="ln" style="--i:3">  booking:  <span class="k">true</span>,</span><span class="ln" style="--i:4">});</span><span class="ln" style="--i:5"><span class="c">// live in about two weeks</span><span class="caret" style="--i:5" aria-hidden="true"></span></span></div>
     <div class="inner">
       <div class="col">
         <p class="eyebrow"><span class="live"></span>Perth &middot; Bull Creek</p>
